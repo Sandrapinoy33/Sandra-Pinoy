@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<title> Web Layout </title>
+<link rel="icon" href="ih.jpg" type="image/x-icon">
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+}
+
+article {
+    padding: 20px;
+    width: 70%;
+    background-color: pink;
+    min-height: 300px;
+    text-align: left;
+}
+
+.sidebar {
+    width: 30%;
+    background: #C5D3C1;
+    padding: 20px;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.sidebar ul li a:hover {
+    background: hotpink;
+}
+
+ul.nav {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #8FA98F;
+}
+
+ul.nav li a {
+    display: block;
+    color: #F5F1E8;
+    padding: 14px 16px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+ul.nav li a:hover {
+    background-color: #D8CFC4;
+    color: black;
+}
+
+article {
+    padding: 20px;
+    width: 70%;
+    background-color: pink;
+    min-height: 300px;
+    text-align: center;
+}
+
+
+
+
+header {
+    background-color: #8FA98F;
+    padding: 5px;
+    text-align: center;
+    font-size: 35px;
+    color: #F5F1E8;
+}
+
+footer {
+    background-color: #5C7A5C;
+    padding: 5px;
+    text-align: center;
+    color: #F5F1E8;
+}
+
+h2, h3, h1 {
+    font-weight: bold;
+}
+
+p {
+    margin-bottom: 1em;
+}
+
+.name {
+    color: darkmagenta;
+}
+
+.highlight {
+    color: darkmagenta;
+    font-weight: bold;
+    background-color: #FFF0F5;
+    padding: 0 3px;
+    border-radius: 2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2> SDIHS </h2>
+    <h3 style="font-size: 18px;"> Santo Domingo Integrated High School </h3>
+</header>
+
+<ul class="nav">
+    <li><a onclick="loadPage('home')"> Home </a></li>
+    <li><a onclick="loadPage('q1')"> First Quarter </a></li>
+    <li><a onclick="loadPage('q2')"> Second Quarter </a></li>
+    <li><a onclick="loadPage('about')"> About </a></li>
+</ul>
+
+<section>
+<div class="container">
+
+<nav class="sidebar">
+    <ul>
+        <li><a onclick="loadSidebar('home')"> Content </a></li>
+        <li><a onclick="loadSidebar('objectives')"> Objectives</a></li>
+        <li><a onclick="loadSidebar('legal basis')"> Legal Basis</a></li>
+        <li><a onclick="loadSidebar('references')"> References</a></li>
+    </ul>
+</nav>
+
+<article id="content">
+
+<img src="s.jpg" width="300"><br>
+
+<a href="https://www.facebook.com/sandra.amoyan.2024">
+    <h1 class="name">Sandra Pinoy</h1>
+</a>
+
+<a href="https://en.wikipedia.org/wiki/Mount_Banahaw">
+    <p>10 - Kanlaon</p>
+</a>
+
+<p>There's no dignity when desperation exist</p>
+
+</article>
+</div>
+</section>
+
+<footer>
+<p> sandrapinoy24@gmail.com| 09300757125 </p>
+</footer>
+
+<script>
+
+function loadPage(page) {
+    const content = document.getElementById("content");
+
+    if(page === "home") {
+        content.innerHTML = `
+        <img src="ih.jpg" width="300"><br>
+        <a href= "https://www.facebook.com/sandra.amoyan.2024">
+            <h1 class="name">Sandra Pinoy</h1>
+        </a>
+        <a href="https://en.wikipedia.org/wiki/Mount_Banahaw">
+            <p>10 - Kanlaon</p>
+        </a>
+        <p>Time is Gold</p>
+        `;
+    }
+
+    else if(page === "q1") {
+        content.innerHTML = `
+        <h2>1st Quarter</h2><br>
+        <a href="jenny.html">School Profile</a><br><br>
+        <a href="nutrition.html">Digital Art</a><br><br>
+        <a href="table.html">Table</a><br><br>
+        <a href="pt2.html"> Performance Task 2</a><br><br>
+        `;
+    }
+
+    else if(page === "q2") {
+        content.innerHTML = `
+        <h2>2nd Quarter</h2><br>
+        <a href="ine.html">Image Map</a><br><br>
+        <a href="I.html">E-portfolio</a><br><br>
+        <a href="quake.html">List</a><br><br>
+        <a href="table.html">Table</a><br><br>
+        `;
+    }
+
+    else if(page === "about") {
+        content.innerHTML = `
+        <h1><b><a href="https://www.facebook.com/maechelle.amadarsianoya" style="display: block; text-align: center;">Alimpuyo, J-ann G.</a></b></h1>
+
+<h1><b><a href="https://www.facebook.com/darlyn.asumbra.5" style="display: block; text-align: center;">Asumbra, Darlyn R.</a></b></h1>
+
+<h1><b><a href="https://www.facebook.com/profile.php?id=61578976201670" style="display: block; text-align: center;">Busa, Ruxiane Antonette Luester A.</a></b></h1>
+
+<h1><b><a href="https://www.facebook.com/je.nny.410302" style="display: block; text-align: center;">Cervantes,Jenny B.</a></b></h1>
+
+<h1><b><a href="https://www.facebook.com/ekaa.027" style="display: block; text-align: center;">Librero,Erica S.</a></b></h1>
+        `;
+    }
+}
+
+function loadSidebar(section) {
+    const content = document.getElementById("content");
+
+    if(section === "home") {
+        content.innerHTML = `
+        <h2>Content</h2>
+        <p>
+        <span class="highlight">QVision</span> is a <span class="highlight">smart study app</span> that helps students prepare for quizzes by generating
+        <span class="highlight">possible questions</span> based on their lessons. It analyzes
+        <span class="highlight">term frequency</span>, identifies <span class="highlight">important topics</span>, and examines
+        <span class="highlight">patterns from previous quizzes</span> to understand what concepts are most likely to appear.
+        Instead of guessing what to study, students get a <span class="highlight">focused list of questions</span> that highlight
+        the <span class="highlight">key ideas</span> from their notes.
+        <br><br>
+        By using <span class="highlight">QVision</span>, students can study more <span class="highlight">efficiently</span> and
+        <span class="highlight">confidently</span>. The app organizes <span class="highlight">important information</span>,
+        provides <span class="highlight">question suggestions</span>, and helps learners review in a
+        <span class="highlight">structured way</span>. It doesn’t promote <span class="highlight">cheating</span>—rather, it supports
+        <span class="highlight">effective study habits</span> by turning lessons into
+        <span class="highlight">helpful practice questions</span> that make quiz preparation easier and more meaningful.
+        </p>
+        `;
+    }
+
+    else if(section === "objectives") {
+        content.innerHTML = `
+        <h2>Objectives</h2>
+        <p>
+        The objective of this website is to help students study more <span class="highlight">effectively</span> by generating
+        <span class="highlight">possible quiz questions</span> based on their lessons,
+        allowing them to focus on <span class="highlight">key concepts</span> and better prepare for <span class="highlight">assessments</span>.
+        </p>
+        `;
+    }
+
+    else if(section === 'legal basis') {
+        content.innerHTML = `
+        <h2>Legal Basis</h2>
+        <p>
+        The development and use of <span class="highlight">QVision</span>, an
+        <span class="highlight">educational question-prediction application</span>, is grounded on the following
+        <span class="highlight">legal and policy principles</span>:
+        <br><br>
+        <span class="highlight">1. Right to Access Educational Resources</span><br>
+        Under the <span class="highlight">Universal Declaration of Human Rights</span>, <span class="highlight">Article 26</span>,
+        learners have the right to access <span class="highlight">tools and methods</span> that support
+        <span class="highlight">effective learning</span>. <span class="highlight">QVision</span> provides
+        <span class="highlight">supplemental study assistance</span> by analyzing lessons and helping students review more efficiently.
+        <br><br>
+        <span class="highlight">2. Promotion of Technology for Education</span><br>
+        According to the <span class="highlight">Philippine Department of Education (DepEd)</span>
+        <span class="highlight">ICT in Education policies</span>, the use of <span class="highlight">digital tools</span> that enhance
+        <span class="highlight">studying</span>, <span class="highlight">comprehension</span>, and
+        <span class="highlight">academic preparation</span> is encouraged, as long as these tools do not promote
+        <span class="highlight">academic dishonesty</span>. <span class="highlight">QVision</span> does not provide
+        <span class="highlight">actual quiz answers</span>; it only uses <span class="highlight">patterns</span> and
+        <span class="highlight">lesson content</span> to help students review.
+        </p>
+        `;
+    }
+
+    else if(section === 'references') {
+        content.innerHTML = `
+        <h2>References</h2>
+        <p>
+        Manning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to Information Retrieval. Cambridge University Press.
+        <br>
+        – Used as a basis for concepts related to text analysis and term frequency.
+        <br><br>
+        Jurafsky, D., & Martin, J. H. (2023). Speech and Language Processing (3rd ed.). Pearson.
+        <br>
+        – Source for information on natural language processing and pattern analysis.
+        <br><br>
+        Romero, C., & Ventura, S. (2020). Educational data mining: A review of the state of the art. IEEE Transactions on Systems, Man, and Cybernetics.
+        <br>
+        – Supports the idea of using student data patterns to predict learning outcomes.
+        </p>
+        `;
+    }
+
+}
+
+</script>
+
+</body>
+</html>
